@@ -17,12 +17,12 @@ Make sure you have Python 3 installed. No external libraries are needed.
 
 1. Clone the repo or download the Python file:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/hollowfrost76/Gym-Membership-Management
    cd Gym-Membership-Management
    ```
 2. Run the script in your terminal:
    ```bash
-   python your_filename.py
+   python UserManagement.py
    ```
    *(Run it in a regular terminal like CMD, PowerShell, or the VS Code terminal so the screen clearing works properly.)*
 
