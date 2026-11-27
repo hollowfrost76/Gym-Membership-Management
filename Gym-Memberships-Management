@@ -1,0 +1,147 @@
+import os
+class member:
+    def __init__(self, name, last_name, ID, statues):
+        self.name = name
+        self.last_name = last_name
+        self.ID = ID
+        self.statues = statues
+
+    @classmethod
+    def user(cls):
+        first_name = input("Enter your first name: ")
+        last_name = input("Enter your last name: ")
+        ID = input("Enter your ID: ")
+        statues = input("Enter membership statues: (active/inactive) ")
+        if statues == "" or statues.lower() == "inactive":
+            statues = "Inactive"
+        elif statues.lower() == "active":
+            statues = "Active"
+        else:
+            print("Invalid input, please enter 'active' or 'inactive'.")
+        return cls(first_name,last_name,ID,statues)
+    def __str__(cls):
+        return (f"""__________________\nFirst Name: {cls.name}\nLast name:{cls.last_name}\nMembership ID: {cls.ID}\nMembership statues: {cls.statues}\n__________________""")
+
+    def __repr__(cls):
+        return cls.__str__()
+def clear_lines():
+    os.system('cls' if os.name == 'nt' else 'clear')
+active = []
+inactive = []
+while True:
+    print("Welcome to Gym Member Management")
+    print("""Choose an action:
+1. Add a new member
+2. Display all members
+3. search for a member
+4. Exit \n""")
+    try:
+        choice = int(input("Enter your choice (1-4): "))
+    except ValueError:
+        clear_lines()
+        print("You must enter a number(integer)")
+        continue
+    if choice == 1:
+        clear_lines()
+        new_member = member.user()
+        if new_member.statues == "Active":
+            active.append(new_member)
+            clear_lines()
+            print("Member Added successfully!")
+            print("____________________________")
+            
+        elif new_member.statues == "Inactive":
+            inactive.append(new_member)
+            clear_lines()
+    elif choice == 2:
+        clear_lines()
+        print("Displaying all members..")
+        for m in active:
+            print(m)
+        for m in inactive:
+            print(m)
+        pause= input("end? or back?: ").lower()
+        if pause == "end" or pause == "e":
+            print("Exiting the program")
+            break
+        elif pause == "back" or pause == "b":
+            clear_lines()
+            continue
+        else:
+            print("invalid input")
+            
+    elif choice == 3:
+        clear_lines()
+        print("Search by:\n 1.Membership ID\n 2.First_Name\n 3.Membership Statues")
+        search= input("Enter the number: ")
+        if search == "1":
+            clear_lines()
+            memberID= input("Enter the Membership ID to search: ")
+            found= None
+            for i in active + inactive:
+                if i.ID == memberID:
+                    found = i
+                    clear_lines()
+                    print(found)
+            if found == None:
+                clear_lines()
+                print("No one seems with this ID here.")
+            pause= input("end? or back?: ").lower()
+            if pause == "end" or pause == "e":
+                print("Exiting the program")
+                break
+            elif pause == "back" or pause == "b":
+                clear_lines()
+                continue
+                   
+        elif search == "2":
+            clear_lines()
+            username= input("Enter the first name to search: ").capitalize()
+            found= None
+            for i in active + inactive:
+                if i.name.capitalize() == username:
+                    found = i
+                    print(found)
+                    break
+            if found == None:
+                print("nobody is with that name in here")
+            pause= input("end? or back?: ").lower()
+            if pause == "end" or pause == "e":
+                print("Exiting the program")
+                break
+            elif pause == "back" or pause == "b":
+                clear_lines()
+                continue
+            
+                    
+        elif search == "3":
+            clear_lines()
+            statues= input("Enter the Membership statues: ").capitalize()
+            if statues == "Active":
+                if len(active) == 0:
+                    print("No memberships have been added yet")
+                for m in active:
+                    print(m)
+            elif statues == "Inactive":
+                if len(inactive) == 0:
+                    print("No memberships on this list yet")
+                for m in inactive:
+                    print(m)
+            else:
+                print("Invalid input")
+                 
+            pause= input("end? or back?: ").lower()
+            if pause == "end" or pause == "e":
+                print("Exiting the program")
+                break
+            elif pause == "back" or pause == "b":
+                clear_lines()
+                continue
+            
+    elif choice == 4:
+        print("Exiting the program")
+        break
+    
+    else:
+        print("Invalid input")
+    
